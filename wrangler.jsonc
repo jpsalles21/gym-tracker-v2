@@ -10,7 +10,7 @@
 	"migrations": [
 		{
 			"new_sqlite_classes": [
-				"MyDurableObject"
+				"GymDurableObject"
 			],
 			"tag": "v1"
 		}
@@ -18,14 +18,21 @@
 	"durable_objects": {
 		"bindings": [
 			{
-				"class_name": "MyDurableObject",
-				"name": "MY_DURABLE_OBJECT"
+				"class_name": "GymDurableObject",
+				"name": "GymDurableObjects"
 			}
 		]
 	},
 	"observability": {
 		"enabled": true
-	}
+	},
+	"rules": [
+  {
+    "type": "Text",
+    "globs": ["**/*.sql"],
+    "fallthrough": true
+ }
+]
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
